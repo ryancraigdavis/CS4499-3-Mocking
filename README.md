@@ -108,7 +108,7 @@ def test_get_github_user_repos_pagination(mocker, pages, expected_calls):
 
 ## Submission Requirements
 
-1. Create `tests/test_api_integration.py`
+1. Create `tests/metrics.py`
 2. Ensure all dependencies are in `pyproject.toml`
 3. Tests must run with simple `pytest` command
 4. Include clear test function names and docstrings
@@ -119,7 +119,7 @@ def test_get_github_user_repos_pagination(mocker, pages, expected_calls):
 - **DON'T** mock the function you're testing (e.g., don't mock `get_github_user_info` when testing it)
 - **DON'T** forget to mock response object methods like `.json()` and `.headers.get()`
 - **DON'T** use regular `Mock` when `MagicMock` is needed for dynamic attributes
-- **DON'T** forget to test pagination scenarios with `assert_has_calls()`
+- **DON'T** forget to test pagination scenarios with `assert_has_calls()` or the multiple calls to submit_datadog_metric
 - **DON'T** hardcode test data - use parametrization for different scenarios
 
 ## Tips for Success
@@ -130,3 +130,4 @@ def test_get_github_user_repos_pagination(mocker, pages, expected_calls):
 - Mock `pycurl.Curl()` constructor and all its instance methods
 - Use meaningful parameter IDs in your test cases
 - Run tests frequently during development
+- Debug debug debug!
